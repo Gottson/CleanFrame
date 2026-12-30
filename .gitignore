@@ -21,6 +21,7 @@ session.json
 certificate-password.txt
 /signing.json
 /device.json
+/ha.json
 /certificates/
 
 # Native helper builds can contain local paths and must stay private.

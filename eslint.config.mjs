@@ -6,6 +6,7 @@ export default [{
     sourceType: 'script',
     globals: {
       window: 'readonly', document: 'readonly', Image: 'readonly', localStorage: 'readonly',
+      XMLHttpRequest: 'readonly',
       setTimeout: 'readonly', clearTimeout: 'readonly', Promise: 'readonly',
       FrameDevice: 'readonly', tizen: 'readonly'
     }

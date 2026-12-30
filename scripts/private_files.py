@@ -6,11 +6,12 @@ from local_config import manifest_identity
 
 PRIVATE_SUFFIXES = {'.p12', '.pfx', '.pkcs12', '.jks', '.keystore', '.pem', '.key', '.csr'}
 PRIVATE_NAMES = {'profiles.xml', 'certificate-password.txt', 'session.json', '.env',
-                 'signing.json', 'device.json', 'sdk.info'}
+                 'signing.json', 'device.json', 'sdk.info', 'ha.json'}
 SECRET_PATTERNS = [
     rb'-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----',
     rb'gh[pousr]_[A-Za-z0-9]{25,}', rb'github_pat_[A-Za-z0-9_]{25,}',
     rb'AKIA[A-Z0-9]{16}',
+    rb'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}',
 ]
 
 

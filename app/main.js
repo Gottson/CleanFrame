@@ -5,33 +5,32 @@
   /* ---------- Bundled data ---------- */
   var ASSETS = 'assets/', ICONS = ASSETS + 'icons/', WP = ASSETS + 'wallpapers/';
   var CAP = 9, SCRIM_Y = 560;
-  var DOCK_MODES = { both: { tw: 288, th: 200, pitch: 296 }, text: { tw: 288, th: 104, pitch: 296 }, icons: { tw: 176, th: 144, pitch: 184 } };
+  var DOCK_MODES = { both: { tw: 236, th: 176, pitch: 244 }, text: { tw: 288, th: 104, pitch: 296 }, icons: { tw: 176, th: 144, pitch: 184 } };
   var GRID_ROW = 240, GRID_COL = 344, COLS = 5;
   var ED_ROW = 80, ED_SEP = 56, ED_VIEW = 752;
   var PH_TOP = 220, PH_PITCH = 128, PH_FULL = 5, PH_HEIGHT = 944, PH_COMPACT_TOP = 144, PH_COMPACT_PITCH = 88, PH_COMPACT_VISIBLE = 9;
   var WALL_VISIBLE = 6, WALL_ROW = 92, WALL_DELAY = 200;
   var KEYS = { 37: 'left', 38: 'up', 39: 'right', 40: 'down', 13: 'ok', 27: 'back', 8: 'back', 10009: 'back', 461: 'back' };
-  var FULL = 'Home holds nine apps. Remove one first.', LAST = 'Home needs one app';
+  var FULL = 'Hem rymmer högst nio appar. Ta bort en först.', LAST = 'Hem behöver minst en app';
 
+  var DEVICE_IDS = (window.FrameDevice && window.FrameDevice.primaryIds) || {};
   var PRIMARY_APPS = [
-    { id: 'stremio', name: 'Stremio', mark: true, appId: 'IkWsFHtOY9.Stremio' },
-    { id: 'netflix', name: 'Netflix', mark: true, appId: 'org.tizen.netflix-app' },
-    { id: 'disneyplus', name: 'Disney+', mark: true, appId: 'MCmYXNxgcu.DisneyPlus' },
-    { id: 'youtube', name: 'YouTube', mark: true, appId: '9Ur5IzDKqV.TizenYouTube' },
-    { id: 'appletv', name: 'Apple TV', mark: true, appId: 'com.samsung.tv.aria-video' },
-    { id: 'primevideo', name: 'Prime Video', mark: true, appId: 'org.tizen.primevideo' },
-    { id: 'abciview', name: 'ABC iview', mark: true, appId: 'mWK87Xghap.ABCiview' },
-    { id: 'sbs', name: 'SBS On Demand', mark: true, appId: 'OyE7OuxlUi.SBSOnDemand' },
-    { id: 'applemusic', name: 'Apple Music', mark: true, appId: 'org.tizen.apple.apple-music' }
+    { id: 'youtube', name: 'YouTube', mark: true, appId: DEVICE_IDS.youtube || '9Ur5IzDKqV.TizenYouTube' },
+    { id: 'tv4play', name: 'TV4 Play', mark: true, appId: DEVICE_IDS.tv4play || 'cczN3dzcl6.TV4' },
+    { id: 'svtplay', name: 'SVT Play', mark: true, appId: DEVICE_IDS.svtplay || '5exPmCT0nz.svtplay' },
+    { id: 'spotify', name: 'Spotify', mark: true, appId: DEVICE_IDS.spotify || '3201606009684' },
+    { id: 'viaplay', name: 'Viaplay', mark: true, appId: DEVICE_IDS.viaplay || 'niYSnzL6h1.Viaplay' },
+    { id: 'primevideo', name: 'Prime Video', mark: true, appId: DEVICE_IDS.primevideo || '3201910019365' }
   ];
+  var ALLOWED_BRANDS = ['youtube', 'tv4play', 'svtplay', 'spotify', 'viaplay', 'primevideo', 'netflix', 'disneyplus', 'appletv', 'hbomax', 'stremio', 'applemusic', 'tubi'];
   var PRIMARY = PRIMARY_APPS.map(function (a) { return a.id; }), APPS = PRIMARY_APPS.slice(), ALPHA = [];
   var WALLS = window.CleanFrameWallpapers || [{ id: 'misty', name: 'Misty coast', tone: 'light', ut: { tr: 'mist', br: 'mist' }, frostVeil: .20 }];
   var ADAPTIVE_INK = window.CleanFrameAdaptiveInk || {};
   WALLS.forEach(function (w) { w.ut = w.ut || { tr: 'light', br: 'light' }; w.frostVeil = w.frostVeil || .12; });
   var MODES = [
-    { id: 'fixed', name: 'Fixed', min: 0 }, { id: 'open', name: 'Each time Home opens', min: 0 },
-    { id: '5', name: 'Every 5 minutes', min: 5 }, { id: '15', name: 'Every 15 minutes', min: 15 },
-    { id: '60', name: 'Every hour', min: 60 }
+    { id: 'fixed', name: 'Fast', min: 0 }, { id: 'open', name: 'Vid varje öppning', min: 0 },
+    { id: '5', name: 'Var 5:e minut', min: 5 }, { id: '15', name: 'Var 15:e minut', min: 15 },
+    { id: '60', name: 'Varje timme', min: 60 }
   ];
   var KEY = 'cleanframe.home.v1', storageOk = true, catalog = { loading: false, loaded: false, error: null, request: 0, revision: 0 };
   var INPUTS = [], inputScan = { loading: false, request: 0 };
@@ -43,7 +42,7 @@
     montreal: { name: 'Neue Montreal', family: 'Study Montreal', display: 300, ui: 400, clock: 300 },
     mori: { name: 'Mori', family: 'Study Mori', display: 200, ui: 400, clock: 200 },
     pangram: { name: 'Pangram Sans', family: 'Study Pangram', display: 300, ui: 400, clock: 300 },
-    geist: { name: 'Geist', family: 'Study Geist', display: 300, ui: 400, clock: 300 },
+    geist: { name: 'Geist', family: 'Study Geist', display: 300, ui: 400, clock: 250 },
     newsreader: { name: 'Newsreader', family: 'Study Newsreader', display: 400, ui: 400, clock: 400 }
   };
   var PRIVATE_FONTS = window.CleanFramePrivateFontIDs || [], fontMetrics = {}, unavailableFonts = {}, widthCache = {}, fontRevision = 0, fontsReady = false;
@@ -51,18 +50,18 @@
     bg: ['dark', 'light', 'photo'], layout: ['list', 'dock', 'horizon'], apps: ['icons', 'both', 'text'], controls: ['icons', 'both', 'text'],
     focus: ['type', 'glass', 'solid'], material: ['soft', 'frost', 'tint'], title: ['below', 'above'],
     frame: ['off', 'slim', 'wide'], border: ['paper', 'sand', 'charcoal'], idle: ['off', '20', '60', '300'],
-    brightness: ['55', '70', '85', '100']
+    brightness: ['55', '70', '85', '100'], pulse: ['on', 'off']
   };
   fontChoices();
-  var LOOK_NAMES = { bg: 'Background', layout: 'Layout', apps: 'App display', font: 'Typography', controls: 'Home controls', focus: 'Focus', material: 'Material', frame: 'Inset', border: 'Frame colour', idle: 'Hide controls', brightness: 'Idle brightness', title: 'App name', wall: 'Wallpaper', mode: 'Rotation' };
+  var LOOK_NAMES = { bg: 'Bakgrund', layout: 'Layout', apps: 'Appvisning', font: 'Typsnitt', controls: 'Hemkontroller', focus: 'Fokus', material: 'Material', frame: 'Ram', border: 'Ramfärg', idle: 'Dölj kontroller', brightness: 'Viloljusstyrka', title: 'Appnamn', wall: 'Bakgrundsbild', mode: 'Växling', pulse: 'Huspuls' };
   var VALUE_NAMES = {
-    dark: 'Dark', light: 'Light', photo: 'Photo', list: 'List', dock: 'Dock', horizon: 'Horizon', type: 'Type', glass: 'Glass', solid: 'Solid',
-    soft: 'Soft', frost: 'Frost', tint: 'Clear tint', icons: 'Icons', both: 'Icons and text', text: 'Text', below: 'Below', above: 'Above',
-    off: 'Off', slim: 'Slim', wide: 'Wide', paper: 'Paper', sand: 'Sand', charcoal: 'Charcoal', '20': '20 s', '60': '1 min', '300': '5 min'
+    dark: 'Mörkt', light: 'Ljust', photo: 'Foto', list: 'Lista', dock: 'Docka', horizon: 'Horisont', type: 'Text', glass: 'Glas', solid: 'Solid',
+    soft: 'Mjukt', frost: 'Frostat', tint: 'Klart glas', icons: 'Ikoner', both: 'Ikoner och text', text: 'Text', below: 'Under', above: 'Över',
+    off: 'Av', on: 'På', slim: 'Smal', wide: 'Bred', paper: 'Papper', sand: 'Sand', charcoal: 'Kol', '20': '20 s', '60': '1 min', '300': '5 min'
   };
-  var UTIL = { art: ['Art Mode', 'art'], apps: ['All apps', 'apps'], inputs: ['Inputs', 'inputs'], settings: ['Settings', 'settings'] };
+  var UTIL = { art: ['Art Mode', 'art'], apps: ['Alla appar', 'apps'], inputs: ['Källor', 'inputs'], settings: ['Inställningar', 'settings'] };
   var MSG = {
-    leave: { title: 'Leave Home?', line: 'Open Samsung Home?', note: '', actions: [['stay', 'Stay'], ['samsung', 'Samsung Home']] }
+    leave: { title: 'Lämna Hem?', line: 'Öppna Samsungs egen hemskärm?', note: '', actions: [['stay', 'Stanna'], ['samsung', 'Samsung Home']] }
   };
   var SVG = {
     inputs: '<path d="M3 8h18v5l-3 4H6l-3-4Z"/><path d="M8 11.5h8"/>',
@@ -80,7 +79,19 @@
     down: '<path d="m5 8.5 7 7 7-7"/>',
     updown: '<path d="m7.5 9.5 4.5-4.5 4.5 4.5M7.5 14.5l4.5 4.5 4.5-4.5"/>',
     tv: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7"/>',
-    warn: '<path d="M12 4 2.8 19.5h18.4Z"/><path d="M12 10v4.5M12 17.3v.1"/>'
+    warn: '<path d="M12 4 2.8 19.5h18.4Z"/><path d="M12 10v4.5M12 17.3v.1"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>',
+    cloud: '<path d="M6.8 18h10.4a3.8 3.8 0 0 0 .5-7.6A5.2 5.2 0 0 0 7.6 8.8 4.2 4.2 0 0 0 6.8 18Z"/>',
+    partly: '<path d="M10 4.5v1.8M5.2 6.5l1.3 1.3M14.8 6.5l-1.3 1.3M4 11h1.8"/><path d="M7.5 11.5a3 3 0 0 1 5.3-1.4"/><path d="M7.5 18.5h9.5a3.3 3.3 0 0 0 .4-6.6 4.5 4.5 0 0 0-8.6-1.2 3.5 3.5 0 0 0-1.3 7.8Z"/>',
+    rain: '<path d="M6.8 15.5h10.4a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 7.9 7 4 4 0 0 0 6.8 15.5Z"/><path d="M8.5 18.5 7.5 21M12.5 18.5 11.5 21M16.5 18.5 15.5 21"/>',
+    snow: '<path d="M6.8 15.5h10.4a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 7.9 7 4 4 0 0 0 6.8 15.5Z"/><circle cx="8.5" cy="19.5" r="1"/><circle cx="12.5" cy="19.5" r="1"/><circle cx="16.5" cy="19.5" r="1"/>',
+    battery: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4"/>',
+    bolt: '<path d="M13 2.5 5.5 13h5.5l-1 8.5L18.5 11H13z"/>',
+    car: '<path d="M5 14 6.8 9.2A2 2 0 0 1 8.7 8h6.6a2 2 0 0 1 1.9 1.2L19 14"/><rect x="3.5" y="13.5" width="17" height="4.5" rx="1.5"/><circle cx="7.5" cy="18.5" r="1.3"/><circle cx="16.5" cy="18.5" r="1.3"/>',
+    door: '<path d="M6 20V5a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 5v15"/><path d="M4 20h16"/><circle cx="14.5" cy="12" r=".8"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    bell: '<path d="M6 15.5V11a6 6 0 1 1 12 0v4.5l1.5 2H4.5Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>',
+    thermometer: '<path d="M14 13.8V6a2 2 0 0 0-4 0v7.8a3.5 3.5 0 1 0 4 0Z"/>'
   };
 
   /* ---------- State ---------- */
@@ -113,9 +124,9 @@
   function inputPort(n) { return typeof n === 'number' && isFinite(n) && n >= 0 && n <= 99 && Math.floor(n) === n; }
   /* Owner-chosen device types label HDMI ports; the TV reports only type and port number. [id, name, icon]. */
   var DEVICE_TYPES = [['hdmi', '', 'device-hdmi'], ['appletv', 'Apple TV', 'appletv'], ['playstation', 'PlayStation', 'playstation'],
-    ['xbox', 'Xbox', 'device-console'], ['switch', 'Nintendo Switch', 'device-handheld'], ['console', 'Games console', 'device-console'],
-    ['settop', 'Cable box', 'device-settop'], ['disc', 'Blu-ray player', 'device-disc'], ['computer', 'Computer', 'device-computer'],
-    ['stick', 'Streaming stick', 'device-stick'], ['soundbar', 'Soundbar', 'device-soundbar']];
+    ['xbox', 'Xbox', 'device-console'], ['switch', 'Nintendo Switch', 'device-handheld'], ['console', 'Spelkonsol', 'device-console'],
+    ['settop', 'TV-box', 'device-settop'], ['disc', 'Blu-ray-spelare', 'device-disc'], ['computer', 'Dator', 'device-computer'],
+    ['stick', 'Streamingsticka', 'device-stick'], ['soundbar', 'Soundbar', 'device-soundbar']];
   var DEVICES = {};
   function deviceType(id) { for (var i = 0; i < DEVICE_TYPES.length; i++) if (DEVICE_TYPES[i][0] === id) return DEVICE_TYPES[i]; return DEVICE_TYPES[0]; }
   function portDevice(n) { return deviceType(DEVICES.hasOwnProperty(String(n)) ? DEVICES[String(n)] : 'hdmi'); }
@@ -140,6 +151,16 @@
   function isInput(a) { return !!a && a.input !== undefined; }
   function wall(id) { for (var i = 0; i < WALLS.length; i++) if (WALLS[i].id === id) return WALLS[i]; return null; }
   function wallIndex(id) { for (var i = 0; i < WALLS.length; i++) if (WALLS[i].id === id) return i; return 0; }
+  function nextWallId(currentId) {
+    var cur = wall(currentId), isLocal = !!(cur && cur.local);
+    var group = WALLS.filter(function (w) { return !!w.local === isLocal; });
+    if (group.length > 1) {
+      for (var i = 0; i < group.length; i++) {
+        if (group[i].id === currentId) return group[(i + 1) % group.length].id;
+      }
+    }
+    return WALLS[(wallIndex(currentId) + 1) % WALLS.length].id;
+  }
   function frostClass(w) { var i = [.12, .20, .30, .36, .44, .50].indexOf(w.frostVeil); return i > 0 ? ' fv-' + (i + 1) : ''; }
   function wallClasses(w) { return frostClass(w) + (w.listColumn ? ' lc-' + w.listColumn : '') + (w.dockQuiet ? ' db-quiet' : '') + (w.clockMist ? ' tl-mist' : '') + (w.clockInset ? ' clock-inset' : ''); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -204,7 +225,7 @@
       opsz: serif ? role === 'display' ? 72 : role === 'clock' ? 48 : role === 'ui' && (!size || size === 28) ? 28 : 36 : 0 };
   }
   function measureFace(id, faces) {
-    var result = { roles: {}, digits: [], digitCell: 0 }, roles = { display: [88, 76, 56], clock: [48], primary: [30, 32, 34, 36, 40], ui: [28, 30, 48] };
+    var result = { roles: {}, digits: [], digitCell: 0 }, roles = { display: [88, 76, 56], clock: [80], primary: [20, 22, 24, 30, 32, 34, 36, 40], ui: [28, 30, 48] };
     var face = id === 'newsreader' ? faces[0][0] : null, original = face ? face.variationSettings : '', r, widths, min, max;
     Object.keys(roles).forEach(function (role) {
       result.roles[role] = {};
@@ -220,7 +241,7 @@
     });
     if (face) face.variationSettings = original;
     r = fontRole(id, 'clock');
-    measureSpan.style.font = r.weight + ' 48px/64px "' + r.family + '"';
+    measureSpan.style.font = r.weight + ' 80px/84px "' + r.family + '"';
     measureSpan.style.letterSpacing = '0'; measureSpan.style.fontVariantNumeric = 'tabular-nums';
     measureSpan.style.fontVariationSettings = r.opsz ? '"opsz" ' + r.opsz : 'normal';
     widths = '0123456789'.split('').map(function (n) { measureSpan.textContent = n; return measureSpan.getBoundingClientRect().width; });
@@ -316,8 +337,8 @@
     if (fontMetrics[id] && !fontMetrics[id].fallback) widthCache[key] = width;
     return width;
   }
-  function dockLabelSize(id) { return S.c.apps === 'text' ? (textWidth(app(id).name, 40, 600, -.8, 'primary') > 264 ? 34 : 40) : textWidth(app(id).name, 36, 500, -.8, 'primary') > 280 ? 32 : 36; }
-  function reducedDockLabel(id) { return S.c.apps !== 'icons' && dockLabelSize(id) === (S.c.apps === 'text' ? 34 : 32); }
+  function dockLabelSize(id) { return S.c.apps === 'text' ? (textWidth(app(id).name, 40, 600, -.8, 'primary') > 264 ? 34 : 40) : textWidth(app(id).name, 22, 400, -.2, 'primary') > 212 ? 20 : 22; }
+  function reducedDockLabel(id) { return S.c.apps !== 'icons' && dockLabelSize(id) === (S.c.apps === 'text' ? 34 : 20); }
   function actionWidth(text) { return clamp(Math.ceil(textWidth(text, 30, 500, -.3) + 40), 288, 400); }
   function photoLabel(id, compact) {
     var text = app(id).name, size = compact ? 56 : 88, limit = compact ? 640 : 992, width = textWidth(text, size, 600, -1.8, 'display');
@@ -382,8 +403,14 @@
     return null;
   }
   function clean(saved) {
-    var s = saved && typeof saved === 'object' ? saved : {}, modern = s.look && typeof s.look === 'object' ? s.look : s;
+    var s = saved && typeof saved === 'object' ? saved : {};
+    var legacyDemo = Array.isArray(s.home) && s.home.indexOf('abciview') >= 0 && s.home.indexOf('sbs') >= 0 && !s.svFork;
+    if (legacyDemo) s = {};
+    var modern = s.look && typeof s.look === 'object' ? s.look : s;
+    var upgradeV2 = s.svFork === 1;
     var legacyList = s.theme === 'list', h = [], recent = [], records = Array.isArray(s.appRecords) ? s.appRecords : [];
+    var defaultWall = WALLS[0] && WALLS[0].local ? WALLS[0].id : (wall('forest') ? 'forest' : WALLS[0].id);
+    var defaultFont = LOOK_VALUES.font.indexOf('geist') >= 0 ? 'geist' : 'manrope';
     DEVICES = cleanDevices(s.devices);
     APPS.forEach(function (a) { if (isInput(a)) labelInput(a); });
     records.slice(0, 256).forEach(function (a) {
@@ -393,7 +420,8 @@
         return;
       }
       if (!a || !safeId(a.id) || !safeId(a.appId) || inputId(a.appId) || typeof a.name !== 'string' || !a.name.trim() || app(a.id)) return;
-      APPS.push({ id: a.id, appId: a.appId, name: a.name.slice(0, 160), brand: ['hbomax', 'spotify', 'tubi'].indexOf(a.brand) >= 0 ? a.brand : '', mark: ['hbomax', 'spotify', 'tubi'].indexOf(a.brand) >= 0, icon: safeIcon(a.icon) });
+      var knownBrand = ALLOWED_BRANDS.indexOf(a.brand) >= 0 ? a.brand : '';
+      APPS.push({ id: a.id, appId: a.appId, name: a.name.slice(0, 160), brand: knownBrand, mark: !!knownBrand, icon: safeIcon(a.icon) });
     });
     (Array.isArray(s.home) ? s.home : Array.isArray(s.dock) ? s.dock : []).forEach(function (id) {
       if (!safeId(id) || h.indexOf(id) >= 0 || h.length >= CAP) return;
@@ -404,20 +432,20 @@
     (Array.isArray(s.recent) ? s.recent : []).forEach(function (id) { if (safeId(id) && app(id) && h.indexOf(id) < 0 && recent.indexOf(id) < 0 && recent.length < 5) recent.push(id); });
     return {
       bg: pick(modern.bg, LOOK_VALUES.bg, legacyList ? 'dark' : 'photo'), layout: pick(modern.layout, LOOK_VALUES.layout, legacyList ? 'list' : 'dock'),
-      frame: pick(modern.frame, LOOK_VALUES.frame, 'off'), border: pick(modern.border, LOOK_VALUES.border, 'paper'),
+      frame: pick(modern.frame, LOOK_VALUES.frame, 'off'), border: pick(modern.border, LOOK_VALUES.border, 'charcoal'),
       title: pick(modern.title, LOOK_VALUES.title, modern.title === 'compact' ? 'above' : 'below'), idle: pick(modern.idle, LOOK_VALUES.idle, 'off'),
-      brightness: pick(modern.brightness, LOOK_VALUES.brightness, '85'),
-      apps: pick(modern.apps, LOOK_VALUES.apps, legacyList ? 'text' : 'both'), controls: pick(modern.controls, LOOK_VALUES.controls, 'both'),
-      focus: pick(modern.focus, LOOK_VALUES.focus, legacyList ? 'type' : 'glass'), material: pick(modern.material, LOOK_VALUES.material, 'soft'),
-      font: pick(modern.font, LOOK_VALUES.font, 'manrope'), wall: wall(modern.wall || s.wallpaper) ? modern.wall || s.wallpaper : WALLS[0].id,
+      brightness: pick(modern.brightness, LOOK_VALUES.brightness, '85'), pulse: pick(modern.pulse, LOOK_VALUES.pulse, 'on'),
+      apps: pick(modern.apps, LOOK_VALUES.apps, legacyList ? 'text' : 'both'), controls: pick(modern.controls, LOOK_VALUES.controls, 'icons'),
+      focus: pick(modern.focus, LOOK_VALUES.focus, legacyList ? 'type' : 'glass'), material: pick(modern.material, LOOK_VALUES.material, 'frost'),
+      font: pick(upgradeV2 && modern.font === 'manrope' ? defaultFont : modern.font, LOOK_VALUES.font, defaultFont), wall: wall(upgradeV2 && (modern.wall || s.wallpaper) === 'aurora' ? defaultWall : (modern.wall || s.wallpaper)) ? (upgradeV2 && (modern.wall || s.wallpaper) === 'aurora' ? defaultWall : (modern.wall || s.wallpaper)) : defaultWall,
       home: h, recent: recent, lastApp: h.indexOf(s.lastApp) >= 0 ? s.lastApp : h[0], devices: DEVICES,
-      mode: pick(s.mode, MODES.map(function (m) { return m.id; }), 'fixed')
+      mode: pick(s.mode, MODES.map(function (m) { return m.id; }), 'open')
     };
   }
   function serialise(c) {
     var out = {};
     Object.keys(c).forEach(function (key) { out[key] = c[key]; });
-    out.version = 2; out.look = lookOf(c); out.dock = c.home.slice(); out.wallpaper = c.wall;
+    out.version = 2; out.svFork = 2; out.look = lookOf(c); out.dock = c.home.slice(); out.wallpaper = c.wall;
     out.theme = c.layout === 'list' ? 'list' : 'shore';
     out.appRecords = [];
     c.home.concat(c.recent).forEach(function (key) {
@@ -431,7 +459,7 @@
     var saved = load(), initial; S.c = clean(saved); initial = next(S.c.home.slice(), S.c.recent.slice());
     S.stack = [{ id: 'home', f: { zone: 'apps', u: 0 } }];
     S.sel = S.c.lastApp; S.selIdx = S.c.home.indexOf(S.sel);
-    if (saved && initial.mode === 'open') initial.wall = WALLS[(wallIndex(initial.wall) + 1) % WALLS.length].id;
+    if (saved && initial.mode === 'open') initial.wall = nextWallId(initial.wall);
     // Keep the old schema keys alongside the builder values for in-place updates.
     try { localStorage.setItem(KEY, JSON.stringify(serialise(initial))); S.c = initial; storageOk = true; } catch (e) { storageOk = false; }
   }
@@ -447,11 +475,11 @@
     storageOk = true; S.c = c; S.writes++; S.err = null; log('Saved: ' + label);
     return true;
   }
-  function errText(lifted) {
-    return 'Couldn’t save. Nothing changed.';
+  function errText() {
+    return 'Kunde inte spara. Inget ändrades.';
   }
-  function statusHtml(def, lifted) {
-    if (S.err) return '<span class="warn error-chip">' + esc(errText(lifted)) + '</span>';
+  function statusHtml(def) {
+    if (S.err) return '<span class="warn error-chip">' + esc(errText()) + '</span>';
     return esc(S.note || def);
   }
 
@@ -471,9 +499,9 @@
     if (i < 0) return false;
     if (S.c.home.length <= 1) { S.note = LAST; return false; }
     h = S.c.home.slice(); h.splice(i, 1);
-    if (!write(next(h, pushRecent(S.c.recent, id)), 'Remove ' + a.name + ' from Home')) return false;
+    if (!write(next(h, pushRecent(S.c.recent, id)), 'Ta bort ' + a.name + ' från Hem')) return false;
     S.removedAt[id] = i;
-    S.undo.push({ label: 'Remove ' + a.name, snap: before });
+    S.undo.push({ label: 'Ta bort ' + a.name, snap: before });
     return true;
   }
   function homeAdd(id) {
@@ -481,26 +509,26 @@
     if (h.length >= CAP) { S.note = FULL; return false; }
     at = S.removedAt.hasOwnProperty(id) ? Math.min(S.removedAt[id], h.length) : h.length;
     h.splice(at, 0, id);
-    if (!write(next(h, without(S.c.recent, id)), 'Add ' + a.name + ' to Home')) return false;
-    S.undo.push({ label: 'Add ' + a.name, snap: before });
+    if (!write(next(h, without(S.c.recent, id)), 'Lägg till ' + a.name + ' på Hem')) return false;
+    S.undo.push({ label: 'Lägg till ' + a.name, snap: before });
     return true;
   }
   function homeMove(order, id, before) {
     var a = app(id);
-    if (!write(next(order, S.c.recent.slice()), 'Move ' + a.name)) return false;
-    S.undo.push({ label: 'Move ' + a.name, snap: before });
+    if (!write(next(order, S.c.recent.slice()), 'Flytta ' + a.name)) return false;
+    S.undo.push({ label: 'Flytta ' + a.name, snap: before });
     return true;
   }
-  function undoLast(arr) {
+  function undoLast() {
     var u = S.undo[S.undo.length - 1];
-    if (!u) { S.note = 'Nothing to undo'; return false; }
-    if (!write(next(u.snap.home.slice(), u.snap.recent.slice()), 'Undo ' + u.label)) return false;
+    if (!u) { S.note = 'Inget att ångra'; return false; }
+    if (!write(next(u.snap.home.slice(), u.snap.recent.slice()), 'Ångra ' + u.label)) return false;
     S.undo.pop();
-    S.note = 'Undone: ' + u.label + '.';
+    S.note = 'Ångrade: ' + u.label + '.';
     return true;
   }
   function undoLabel() { var u = S.undo[S.undo.length - 1]; return u ? u.label : ''; }
-  function undoCaption() { var label = undoLabel(); return label ? 'Undo ' + label.charAt(0).toLowerCase() + label.slice(1) : 'Nothing to undo'; }
+  function undoCaption() { var label = undoLabel(); return label ? 'Ångra ' + label.charAt(0).toLowerCase() + label.slice(1) : 'Inget att ångra'; }
   function editStatus(hint, move) {
     if (S.err) return statusHtml('', !!move);
     if (S.note === FULL || S.note === LAST) return '<span class="warn">' + esc(S.note) + '</span>';
@@ -511,14 +539,14 @@
   var busy = false, busyTimer = 0;
   function release() { busy = false; clearTimeout(busyTimer); S.press = null; syncIdle(); }
   function message(title, line, note) {
-    push({ id: 'message', msg: 'error', content: { title: title, line: line, note: note || '', actions: [['back', 'Back']] }, f: { b: 0 } });
+    push({ id: 'message', msg: 'error', content: { title: title, line: line, note: note || '', actions: [['back', 'Tillbaka']] }, f: { b: 0 } });
   }
   function perform(title, run) {
     if (busy) return;
     busy = true; busyTimer = setTimeout(release, 10000);
     run(function (err) {
       release();
-      if (err) message(title, err.message || 'The TV could not open this screen.', err.detail || '');
+      if (err) message(title, err.message || 'TV:n kunde inte öppna den här vyn.', err.detail || '');
       render(); syncRotation();
     });
   }
@@ -550,7 +578,7 @@
     FrameDevice.apps(function (err, entries) {
       if (request !== catalog.request) return;
       catalog.loading = false;
-      if (err) { catalog.error = err.message || 'Could not read installed apps.'; if (!catalog.loaded) ALPHA = []; render(); return; }
+      if (err) { catalog.error = err.message || 'Kunde inte läsa installerade appar.'; if (!catalog.loaded) ALPHA = []; render(); return; }
       oldFocus = top().id === 'apps' ? ALPHA[top().f.i] : null;
       ALPHA = [];
       entries.forEach(function (entry) {
@@ -605,7 +633,7 @@
   function openWallpaper() {
     var i = wallIndex(S.c.wall);
     S.err = null; S.wallError = null;
-    push({ id: 'wallpaper', parent: top().id === 'settings' ? 'Settings' : 'Background', i: i, top: clamp(i - 2, 0, Math.max(0, WALLS.length - WALL_VISIBLE)), f: { zone: 'photo' },
+    push({ id: 'wallpaper', parent: top().id === 'settings' ? 'Inställningar' : 'Bakgrund', i: i, top: clamp(i - 2, 0, Math.max(0, WALLS.length - WALL_VISIBLE)), f: { zone: 'photo' },
       previewTimer: 0, previewDue: null, applyPending: null, failedId: null, failedApply: false, retryBundle: null });
   }
   function isSettingsDetail(t) { return t.id === 'appearance' || t.id === 'wallpaper'; }
@@ -766,7 +794,7 @@
 
   /* ---------- Installed apps ---------- */
   function appsItems() { return catalog.error ? [] : ALPHA; }
-  function appsHead() { return catalog.error ? [['retry', 'Try again', '', '']] : [['editor', 'Apps on Home', '', 'home']]; }
+  function appsHead() { return catalog.error ? [['retry', 'Försök igen', '', '']] : [['editor', 'Appar på Hem', '', 'home']]; }
   V.apps = {
     sheet: true,
     norm: function (t) {
@@ -802,7 +830,7 @@
   /* Row positions for the addable list. A section heading precedes Recently removed, Inputs, and other apps when recent apps exist. */
   function otherLayout() {
     var o = otherGroups(), out = { entries: [], ys: [], headed: [], height: 0 }, y = 0;
-    [['sep-recent', 'Recently removed', o.recent, true], ['sep-rest', 'Other installed apps', o.rest, o.recent.length > 0], ['sep-inputs', 'Inputs', o.inputs, true]].forEach(function (g) {
+    [['sep-recent', 'Nyligen borttagna', o.recent, true], ['sep-rest', 'Övriga installerade appar', o.rest, o.recent.length > 0], ['sep-inputs', 'Källor', o.inputs, true]].forEach(function (g) {
       if (!g[2].length) return;
       if (g[3]) { out.entries.push({ key: g[0], sep: g[1], y: y }); y += ED_SEP; }
       g[2].forEach(function (id, k) { out.entries.push({ key: id, id: id, y: y }); out.ys.push(y); out.headed.push(g[3] && k === 0); y += ED_ROW; });
@@ -810,7 +838,7 @@
     out.height = y;
     return out;
   }
-  function editorCut() { return 5; }
+  function editorCut() { return S.c.layout === 'list' || S.c.apps === 'text' ? 5 : 6; }
   function editorHomeY(i) { return i * ED_ROW + (i >= editorCut() ? 24 : 0); }
   function editorOtherY(j) { return otherLayout().ys[j] || 0; }
   function rememberOther(t) {
@@ -854,7 +882,7 @@
         if (k === 'left' && f.h > 0) f.h--;
         else if (k === 'right' && f.h < 1) f.h++;
         else if (k === 'down') { if (no) returnOther(t); else if (nh) f.zone = 'home'; }
-        else if (k === 'ok') { begin(); if (f.h === 0) undoLast(null); else closeEditor(t); }
+        else if (k === 'ok') { begin(); if (f.h === 0) undoLast(); else closeEditor(t); }
       } else if (f.zone === 'home') {
         if (k === 'up') { if (f.i > 0) f.i--; else f.zone = 'head'; }
         else if (k === 'down') { if (f.i < nh - 1) f.i++; }
@@ -885,7 +913,7 @@
   function editorRemove(t, id) {
     if (!homeRemove(id)) return;
     t.f.zone = 'other'; t.f.j = otherList().indexOf(id);
-    S.note = app(id).name + ' is in Recently removed. OK puts it back.';
+    S.note = app(id).name + ' ligger i Nyligen borttagna. OK lägger tillbaka den.';
   }
   function editorAdd(t, id) {
     rememberOther(t);
@@ -893,7 +921,7 @@
     var remaining = otherList(), at = clamp(t.otherReturn.index, 0, Math.max(0, remaining.length - 1));
     t.otherReturn.id = remaining[at] || null; t.otherReturn.index = at;
     t.f.zone = 'home'; t.f.i = S.c.home.indexOf(id); t.f.part = 'remove';
-    S.note = app(id).name + ' is on Home, position ' + (t.f.i + 1) + '.';
+    S.note = app(id).name + ' finns på Hem, plats ' + (t.f.i + 1) + '.';
   }
   function editorPlace(t) {
     var L = t.lifted;
@@ -901,7 +929,7 @@
     if (same(L.order, S.c.home)) { t.lifted = null; return; }
     if (!homeMove(L.order.slice(), L.id, L.snap)) return;
     t.lifted = null;
-    S.note = app(L.id).name + ' moved to position ' + (t.f.i + 1) + '.';
+    S.note = app(L.id).name + ' flyttades till plats ' + (t.f.i + 1) + '.';
   }
   function closeEditor() { clearSession(); pop(); }
 
@@ -909,15 +937,16 @@
   function mode() { for (var i = 0; i < MODES.length; i++) if (MODES[i].id === S.c.mode) return MODES[i]; return MODES[0]; }
   // Keep the physical order independent of the current look. Only eligibility changes.
   var SETTINGS_HEAD = [
-    { key: 'editor', label: 'Apps on Home', icon: 'apps', action: 'settings.editor' },
+    { key: 'editor', label: 'Appar på Hem', icon: 'apps', action: 'settings.editor' },
     { key: 'samsung', label: 'Samsung', icon: 'tv', action: 'settings.group.samsung' },
-    { key: 'done', label: 'Back to Home', icon: 'home', action: 'settings.done' }
+    { key: 'done', label: 'Tillbaka till Hem', icon: 'home', action: 'settings.done' }
   ];
   var SETTINGS_ROWS = [
     { key: 'layout', axis: 'layout', group: 'layout' },
     { key: 'apps', axis: 'apps', group: 'layout' },
     { key: 'title', axis: 'title', group: 'layout' },
     { key: 'controls', axis: 'controls', group: 'layout' },
+    { key: 'pulse', axis: 'pulse', group: 'layout' },
     { key: 'typography', axis: 'font', group: 'typography' },
     { key: 'focus', axis: 'focus', group: 'focus' },
     { key: 'material', axis: 'material', group: 'focus' },
@@ -947,14 +976,15 @@
     return pending && S.pending.target[row.axis] !== undefined ? S.pending.target[row.axis] : S.c[row.axis];
   }
   function settingNote(axis) {
-    if (axis === 'layout') return S.c.layout === 'horizon' ? 'Horizon shows icons and the selected app’s name.' : 'Choose Horizon to position the app name.';
-    if (axis === 'bg' && S.c.bg !== 'photo') return 'Choose Photo for wallpapers, rotation and idle dimming.';
+    if (axis === 'layout') return S.c.layout === 'horizon' ? 'Horisont visar ikoner och namnet på vald app.' : 'Välj Horisont för att placera appnamnet.';
+    if (axis === 'pulse') return 'Visar väder, elpris och aktiva händelser från Home Assistant.';
+    if (axis === 'bg' && S.c.bg !== 'photo') return 'Välj Foto för bakgrundsbilder, växling och vilodimning.';
     if (axis === 'focus' && !materialApplies()) {
-      if (S.c.bg !== 'photo') return 'Materials need a Photo background.';
-      return S.c.layout === 'horizon' ? 'Materials are available in Dock and List.' : 'Choose Glass to use a material in List.';
+      if (S.c.bg !== 'photo') return 'Material kräver Fotobakgrund.';
+      return S.c.layout === 'horizon' ? 'Material finns för Docka och Lista.' : 'Välj Glas för att använda material i Lista.';
     }
-    if (axis === 'frame' && S.c.frame === 'off') return 'Choose Slim or Wide to set the frame colour.';
-    if (axis === 'idle' && S.c.idle === 'off') return 'Set a timer to adjust idle brightness.';
+    if (axis === 'frame' && S.c.frame === 'off') return 'Välj Smal eller Bred ram för att sätta ramfärg.';
+    if (axis === 'idle' && S.c.idle === 'off') return 'Sätt en timer för att justera viloljusstyrka.';
     return '';
   }
   function adjustSetting(row, delta) {
@@ -1033,56 +1063,57 @@
       this.key(t, z === 'step' ? (i < 0 ? 'left' : 'right') : 'ok');
     }
   };
-  var DETAIL_NAMES = { background: 'Background', layout: 'Layout', frame: 'Frame and idle', typography: 'Typography', focus: 'Focus', rotation: 'Rotation', samsung: 'Samsung', inputs: 'Inputs', device: 'Device type' };
+  var DETAIL_NAMES = { background: 'Bakgrund', layout: 'Layout', frame: 'Ram och vila', typography: 'Typsnitt', focus: 'Fokus', rotation: 'Växling', samsung: 'Samsung', inputs: 'Källor', device: 'Enhetstyp' };
   function choicePrefix(axis) { return axis === 'mode' ? 'rotation.' : 'choice.' + axis + '.'; }
   function choice(axis, value, disabled) {
     return { action: choicePrefix(axis) + value, axis: axis, value: value, disabled: !!disabled,
-      label: axis === 'brightness' ? value + '%' : axis === 'font' ? FONTS[value].name : axis === 'mode' ? MODES.filter(function (m) { return m.id === value; })[0].name : value === 'both' ? 'Both' : VALUE_NAMES[value] };
+      label: axis === 'brightness' ? value + '%' : axis === 'font' ? FONTS[value].name : axis === 'mode' ? MODES.filter(function (m) { return m.id === value; })[0].name : value === 'both' ? 'Båda' : VALUE_NAMES[value] };
   }
   function detailSections(t) {
     var flat = S.c.bg !== 'photo', inactive = !settingEnabled('material');
     function options(axis, values, disabled) { return values.map(function (value) { return choice(axis, value, disabled); }); }
     /* One row per port: OK switches; Right reaches its Device button. */
     if (t.group === 'inputs') return t.inputs.length ? t.inputs.map(function (input, k) {
-      var named = portDevice(input.number)[1], state = input.active ? 'Active' : input.connected ? 'Connected' : 'Disconnected';
-      return { id: 'inputs', title: '', horizontal: true, reason: k === t.inputs.length - 1 ? 'A disconnected input may have a sleeping device.' : '', items: [
+      var named = portDevice(input.number)[1], state = input.active ? 'Aktiv' : input.connected ? 'Ansluten' : 'Ej ansluten';
+      return { id: 'inputs', title: '', horizontal: true, reason: k === t.inputs.length - 1 ? 'En ej ansluten källa kan ha en enhet i viloläge.' : '', items: [
         { action: 'input.' + input.number, label: portName(input.number), mark: portDevice(input.number)[2], description: named ? input.name + ' · ' + state : state },
-        { action: 'inputs.device.' + input.number, label: 'Device', aria: 'Choose the device on ' + input.name, compact: true }] };
-    }) : [{ id: 'inputs', title: '', items: [{ action: 'inputs.retry', label: t.loading ? 'Loading inputs…' : 'Try again', disabled: t.loading }],
-      reason: t.inputError || (!t.loading ? 'No HDMI inputs were reported by this TV.' : '') }];
+        { action: 'inputs.device.' + input.number, label: 'Enhet', aria: 'Välj enhet på ' + input.name, compact: true }] };
+    }) : [{ id: 'inputs', title: '', items: [{ action: 'inputs.retry', label: t.loading ? 'Läser källor…' : 'Försök igen', disabled: t.loading }],
+      reason: t.inputError || (!t.loading ? 'TV:n rapporterade inga HDMI-källor.' : '') }];
     if (t.group === 'device') return [{ id: 'device', title: '', items: DEVICE_TYPES.map(function (d) {
       return { action: 'device.' + d[0], label: d[1] || 'HDMI ' + t.port, mark: d[2], checked: portDevice(t.port)[0] === d[0] };
     }) }];
     if (t.group === 'background') return [
-      { id: 'bg', title: 'Background type', items: options('bg', ['photo', 'light', 'dark']) },
-      { id: 'wall', title: 'Wallpaper', items: [{ action: 'background.wallpaper', label: wall(S.c.wall).name, thumbnail: true, disabled: flat }] },
-      { id: 'rotation', title: 'Rotation', items: [{ action: 'background.rotation', label: mode().name, disabled: flat }], reason: flat ? 'Choose Photo to use wallpaper and rotation.' : '' }
+      { id: 'bg', title: 'Bakgrundstyp', items: options('bg', ['photo', 'light', 'dark']) },
+      { id: 'wall', title: 'Bakgrundsbild', items: [{ action: 'background.wallpaper', label: wall(S.c.wall).name, thumbnail: true, disabled: flat }] },
+      { id: 'rotation', title: 'Växling', items: [{ action: 'background.rotation', label: mode().name, disabled: flat }], reason: flat ? 'Välj Foto för bakgrundsbilder och växling.' : '' }
     ];
     if (t.group === 'frame') return [
-      { id: 'frame', title: 'Inset', horizontal: true, items: options('frame', LOOK_VALUES.frame) },
-      { id: 'border', title: 'Frame colour', horizontal: true, items: options('border', LOOK_VALUES.border, !settingEnabled('border')) },
-      { id: 'idle', title: 'Hide controls after', horizontal: true, items: options('idle', LOOK_VALUES.idle, flat) },
-      { id: 'brightness', title: 'Idle brightness', horizontal: true, items: options('brightness', LOOK_VALUES.brightness, !settingEnabled('brightness')),
-        reason: flat ? 'Choose Photo to hide controls when idle.' : S.c.idle === 'off' ? 'Set a timer to dim the artwork.' : 'Only the artwork and frame dim. Press a direction or OK to wake Home.' }
+      { id: 'frame', title: 'Ram', horizontal: true, items: options('frame', LOOK_VALUES.frame) },
+      { id: 'border', title: 'Ramfärg', horizontal: true, items: options('border', LOOK_VALUES.border, !settingEnabled('border')) },
+      { id: 'idle', title: 'Dölj kontroller efter', horizontal: true, items: options('idle', LOOK_VALUES.idle, flat) },
+      { id: 'brightness', title: 'Viloljusstyrka', horizontal: true, items: options('brightness', LOOK_VALUES.brightness, !settingEnabled('brightness')),
+        reason: flat ? 'Välj Foto för att dölja kontroller i vila.' : S.c.idle === 'off' ? 'Sätt en timer för att dämpa bilden.' : 'Endast bild och ram dämpas. Tryck på en riktning eller OK för att väcka.' }
     ];
     if (t.group === 'layout') return [
       { id: 'layout', title: 'Layout', horizontal: true, items: options('layout', LOOK_VALUES.layout) },
-      { id: 'apps', title: 'App display', horizontal: true, items: options('apps', ['text', 'icons', 'both'], !settingEnabled('apps')) },
-      { id: 'title', title: 'App name', horizontal: true, items: options('title', LOOK_VALUES.title, !settingEnabled('title')) },
-      { id: 'controls', title: 'Home controls', horizontal: true, items: options('controls', ['text', 'icons', 'both']) }
+      { id: 'apps', title: 'Appvisning', horizontal: true, items: options('apps', ['text', 'icons', 'both'], !settingEnabled('apps')) },
+      { id: 'title', title: 'Appnamn', horizontal: true, items: options('title', LOOK_VALUES.title, !settingEnabled('title')) },
+      { id: 'controls', title: 'Hemkontroller', horizontal: true, items: options('controls', ['text', 'icons', 'both']) },
+      { id: 'pulse', title: 'Huspuls (Home Assistant)', horizontal: true, items: options('pulse', LOOK_VALUES.pulse) }
     ];
     if (t.group === 'typography') return [{ id: 'font', title: '', items: options('font', LOOK_VALUES.font) }];
     if (t.group === 'focus') return [
-      { id: 'focus', title: 'Focus style', horizontal: true, items: options('focus', LOOK_VALUES.focus) },
+      { id: 'focus', title: 'Fokusstil', horizontal: true, items: options('focus', LOOK_VALUES.focus) },
       { id: 'material', title: 'Material', horizontal: true, items: options('material', ['soft', 'frost', 'tint'], inactive),
-        reason: inactive ? flat ? 'Materials are available with a Photo background.' : 'Materials apply to Dock or List with Glass focus.' : '' }
+        reason: inactive ? flat ? 'Material finns med Fotobakgrund.' : 'Material gäller för Docka eller Lista med Glasfokus.' : '' }
     ];
     if (t.group === 'rotation') return [{ id: 'mode', title: '', items: options('mode', MODES.map(function (m) { return m.id; }), flat),
-      reason: flat ? 'Choose Photo in Background to use rotation.' : 'Timed changes pause while Settings or another panel is open.' }];
+      reason: flat ? 'Välj Foto under Bakgrund för att växla bilder.' : 'Tidsstyrd växling pausar medan Inställningar är öppet.' }];
     return [{ id: 'samsung', title: '', items: [
-      { action: 'samsung.home', label: 'Samsung Home', description: 'Open Samsung’s Home screen' },
-      { action: 'samsung.settings', label: 'TV settings', description: 'Picture, sound and network settings' },
-      { action: 'samsung.inputs', label: 'Inputs', description: 'Choose an HDMI input' }
+      { action: 'samsung.home', label: 'Samsung Home', description: 'Öppna Samsungs egen hemskärm' },
+      { action: 'samsung.settings', label: 'TV-inställningar', description: 'Bild-, ljud- och nätverksinställningar' },
+      { action: 'samsung.inputs', label: 'Källor', description: 'Välj en HDMI-källa' }
     ] }];
   }
   function detailRows(t) {
@@ -1092,7 +1123,7 @@
       if (section.horizontal && enabled.length) rows.push(enabled);
       else enabled.forEach(function (item) { rows.push([item]); });
     });
-    if (S.lookError) rows.push([{ action: 'settings.retry', label: 'Try again' }]);
+    if (S.lookError) rows.push([{ action: 'settings.retry', label: 'Försök igen' }]);
     return rows;
   }
   function detailLocation(t) {
@@ -1146,7 +1177,7 @@
     APPS.forEach(function (a) { if (isInput(a)) labelInput(a); });
     catalog.revision++;
   }
-  function parentName(t) { return t.group === 'rotation' ? (t.fromSettings ? 'Settings' : 'Background') : t.group === 'inputs' ? (t.fromHome ? 'Home' : 'Samsung') : t.group === 'device' ? 'Inputs' : 'Settings'; }
+  function parentName(t) { return t.group === 'rotation' ? (t.fromSettings ? 'Inställningar' : 'Bakgrund') : t.group === 'inputs' ? (t.fromHome ? 'Hem' : 'Samsung') : t.group === 'device' ? 'Källor' : 'Inställningar'; }
   function detailBack() { cancelLook(); S.err = null; pop(); FrameDevice.cancelSource(); }
   function detailOk(t, item) {
     var patch = {}, error = S.lookError;
@@ -1162,7 +1193,7 @@
     else if (item.action === 'background.wallpaper') openWallpaper();
     else if (item.action === 'background.rotation') openAppearance('rotation');
     else if (item.action === 'samsung.home') perform('Samsung Home', FrameDevice.home);
-    else if (item.action === 'samsung.settings') perform('TV settings', FrameDevice.settings);
+    else if (item.action === 'samsung.settings') perform('TV-inställningar', FrameDevice.settings);
     else if (item.action === 'samsung.inputs') openInputs();
     else if (item.action === 'inputs.retry') loadInputs(t);
     else if (item.action.indexOf('inputs.device.') === 0) openDevice(Number(item.action.slice(14)));
@@ -1303,7 +1334,7 @@
     if (appliedFont === id && appliedFontMetrics === metrics) return;
     appliedFont = id; appliedFontMetrics = metrics;
     var values = { 'display-family': '"' + f.family + '"', 'ui-family': '"' + ui.family + '"', 'primary-family': '"' + primary.family + '"', 'display-weight': f.display, 'ui-weight': ui.weight, 'primary-weight': primary.weight, 'clock-weight': f.clock,
-      'clock-shift': px(fontShift('clock', 48)), 'utility-shift': px(fontShift('ui', 28)), 'action-shift': px(fontShift('ui', 30)), 'heading-shift': px(fontShift('ui', 48)), 'full-name-shift': px(fontShift('primary', 30)), 'clock-digit': px(metrics ? metrics.digitCell : 0) };
+      'clock-shift': px(fontShift('clock', 80)), 'utility-shift': px(fontShift('ui', 28)), 'action-shift': px(fontShift('ui', 30)), 'heading-shift': px(fontShift('ui', 48)), 'full-name-shift': px(fontShift('primary', 30)), 'clock-digit': px(metrics ? metrics.digitCell : 0) };
     Object.keys(values).forEach(function (key) { homeEl.style.setProperty('--font-' + key, String(values[key])); });
   }
 
@@ -1329,17 +1360,49 @@
     renderAppFocusName(hs);
   }
 
+  var DAYS_SV = ['Söndag', 'Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag'];
+  var MONTHS_SV = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  function dateText() {
+    var d = new Date();
+    return DAYS_SV[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS_SV[d.getMonth()];
+  }
   function clockText() {
-    var d = new Date(), h = d.getHours() % 12 || 12, m = d.getMinutes();
-    return h + ':' + (m < 10 ? '0' : '') + m;
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
   function clockHtml() {
     var text = clockText(), metrics = fontMetrics[homeFont()];
-    if (!metrics || !metrics.digitCell) return text;
-    return text.replace(/[0-9]/g, function (digit) { return '<span class="clock-digit">' + digit + '</span>'; });
+    var out = !metrics || !metrics.digitCell ? text : text.replace(/[0-9]/g, function (digit) { return '<span class="clock-digit">' + digit + '</span>'; });
+    return out.replace(':', '<span class="clock-colon">:</span>');
+  }
+  function pulseHtml() {
+    var data = S.c.pulse === 'on' && window.CleanFramePulse ? window.CleanFramePulse.get() : null;
+    var parts = [], lvl, dot, kw, i, ev;
+    if (!data) return '';
+    if (data.temp) parts.push('<span class="pulse-item">' + icon(data.weather || 'cloud') + '<span>' + esc(data.temp) + '</span></span>');
+    if (data.price) {
+      lvl = String(data.priceLevel || '').toLowerCase();
+      dot = (lvl.indexOf('låg') >= 0 || lvl.indexOf('billig') >= 0 || lvl.indexOf('low') >= 0 || lvl.indexOf('gratis') >= 0 || lvl.indexOf('negativ') >= 0)
+        ? 'is-low'
+        : (lvl.indexOf('hög') >= 0 || lvl.indexOf('dyr') >= 0 || lvl.indexOf('high') >= 0 || lvl.indexOf('topp') >= 0)
+          ? 'is-high'
+          : 'is-mid';
+      parts.push('<span class="pulse-item"><span class="pulse-dot ' + dot + '" aria-hidden="true"></span><span>' + esc(data.price) + '</span></span>');
+    }
+    if (data.solarW && data.solarW >= 200) {
+      kw = data.solarW >= 1000 ? (data.solarW / 1000).toFixed(1).replace('.', ',') + ' kW' : data.solarW + ' W';
+      parts.push('<span class="pulse-item">' + icon('sun') + '<span>Sol ' + esc(kw) + '</span></span>');
+    }
+    if (data.events && data.events.length) {
+      for (i = 0; i < data.events.length; i++) {
+        ev = data.events[i];
+        parts.push('<span class="pulse-item pulse-event is-' + esc(ev.tone) + '">' + icon(SVG[ev.icon] ? ev.icon : 'bell') + '<span>' + esc(ev.text) + '</span></span>');
+      }
+    }
+    return parts.length ? '<div class="house-pulse" aria-label="Huspuls">' + parts.join('<span class="pulse-sep" aria-hidden="true"></span>') + '</div>' : '';
   }
   function renderCaption(t, hs) {
-    var html = '<span class="clock">' + clockHtml() + '</span>';
+    var html = '<div class="clock-row"><span class="clock">' + clockHtml() + '</span><span class="clock-date">' + esc(dateText()) + '</span></div>' + pulseHtml();
     if (S.c.layout !== 'horizon' && S.c.apps !== 'icons' && hs.items[hs.i] && (S.c.layout === 'list' ? photoLabel(hs.items[hs.i].id, false).size < 88 || photoLabel(hs.items[hs.i].id, false).ellipsis : hs.zone === 'apps' && reducedDockLabel(hs.items[hs.i].id))) html += '<span class="cap-line full-name">' + esc(app(hs.items[hs.i].id).name) + '</span>';
     setHTML(caption, html);
   }
@@ -1364,7 +1427,7 @@
   function renderUtilFocusLabel(button) {
     var text, key, r, sr, scale, width, x;
     if (!button) { utilFocusLabel.className = 'util-focus-label'; utilFocusKey = ''; return; }
-    text = S.err ? 'Not saved. OK tries again.' : button.getAttribute('aria-label');
+    text = S.err ? 'Inte sparat. OK försöker igen.' : button.getAttribute('aria-label');
     key = button.getAttribute('data-action') + '|' + text + '|' + homeFont();
     if (key !== utilFocusKey) {
       utilFocusLabel.className = 'util-focus-label'; utilFocusLabel.textContent = text;
@@ -1451,11 +1514,11 @@
   }
 
   function dockGeom(n) {
-    var m = DOCK_MODES[S.c.apps], vis = Math.max(1, Math.min(5, n)), shelfW = vis * m.pitch - 8, w = shelfW + 32;
-    var broad = S.geom === 'broad' && n > 5;
+    var m = DOCK_MODES[S.c.apps], maxVis = S.c.apps === 'text' ? 5 : 6, vis = Math.max(1, Math.min(maxVis, n)), shelfW = vis * m.pitch - 8, w = shelfW + 32;
+    var broad = S.geom === 'broad' && n > maxVis;
     if (n < 0) { w = 912; shelfW = 880; }
     else if (broad) { w = 1728; shelfW = 1696; }
-    return { x: Math.round((1920 - w) / 2), y: 908 - m.th - 32, h: m.th + 32, w: w, shelf: shelfW, vis: vis, broad: broad, empty: n < 0, tw: m.tw, th: m.th, pitch: m.pitch };
+    return { x: Math.round((1920 - w) / 2), y: 944 - m.th - 32, h: m.th + 32, w: w, shelf: shelfW, vis: vis, broad: broad, empty: n < 0, tw: m.tw, th: m.th, pitch: m.pitch };
   }
   /* Five centred: the window moves one tile when focus passes an edge. Broad: keep a
      148px glimpse of the neighbour, as the current dock does. */
@@ -1477,11 +1540,11 @@
   }
   function dockTileHtml(it, full) {
     var a, body;
-    if (it.kind === 'add') return '<span class="add">' + icon('plus') + '</span><span class="label">' + (full ? 'Home is full' : 'Add app') + '</span>';
+    if (it.kind === 'add') return '<span class="add">' + icon('plus') + '</span><span class="label">' + (full ? 'Hem är fullt' : 'Lägg till app') + '</span>';
     a = app(it.id);
-    body = S.c.apps === 'text' ? '' : appMark(a, S.c.apps === 'icons' ? 136 : 120, S.c.apps === 'icons' ? 88 : 72, S.c.apps === 'icons' ? 72 : 58);
+    body = S.c.apps === 'text' ? '' : appMark(a, S.c.apps === 'icons' ? 136 : 128, S.c.apps === 'icons' ? 88 : 74, S.c.apps === 'icons' ? 72 : 60);
     if (S.c.apps === 'icons') body += portTag(a);
-    return body + (S.c.apps === 'icons' ? '' : '<span class="label" style="font-size:' + dockLabelSize(a.id) + 'px;top:' + ((S.c.apps === 'text' ? 28 : 128) + fontShift('primary', dockLabelSize(a.id))) + 'px"><span class="label-ink">' + esc(a.name) + '</span></span>') + '<span class="nudge nudge-l">' + icon('left') + '</span><span class="nudge nudge-r">' + icon('right') + '</span>';
+    return body + (S.c.apps === 'icons' ? '' : '<span class="label" style="font-size:' + dockLabelSize(a.id) + 'px;top:' + ((S.c.apps === 'text' ? 28 : 122) + fontShift('primary', dockLabelSize(a.id))) + 'px"><span class="label-ink">' + esc(a.name) + '</span></span>') + '<span class="nudge nudge-l">' + icon('left') + '</span><span class="nudge nudge-r">' + icon('right') + '</span>';
   }
   /* A wide label can reach the shelf before its icon. Check the rendered icon box,
      including during the track's 180ms transition, so both disappear together. */
@@ -1551,7 +1614,7 @@
     ax = g.x + 16 + anchor * g.pitch - off;
     if (hs.mode === 'arrange' && !hs.lifted && (hs.zone === 'tiles' || hs.zone === 'act') && focusItem && focusItem.kind !== 'add') {
       s = hs.arr.slots[anchor];
-      label = (s.removed ? 'Restore ' : 'Remove ') + app(s.id).name; width = actionWidth(label);
+      label = (s.removed ? 'Återställ ' : 'Ta bort ') + app(s.id).name; width = actionWidth(label);
       ax = clamp(ax + (g.tw - width) / 2, 112, 1808 - width);
       setHTML(dockAction, '<span>' + esc(label) + '</span>');
       dockAction.className = 'dock-action is-on' + (hs.zone === 'act' ? ' is-focus' : '');
@@ -1562,7 +1625,7 @@
       dockAction.className = 'dock-action';
       dockAction.removeAttribute('data-z'); dockAction.removeAttribute('data-action');
     }
-    setHTML(dockEmpty, empty ? '<p>No apps on Home</p><button type="button" tabindex="-1" class="btn' + (hs.zone === 'empty' ? ' is-focus' : '') + '" data-z="empty" data-i="0" data-action="home.add-apps">' + icon('plus') + '<span>Add apps</span></button>' : '');
+    setHTML(dockEmpty, empty ? '<p>Inga appar på Hem</p><button type="button" tabindex="-1" class="btn' + (hs.zone === 'empty' ? ' is-focus' : '') + '" data-z="empty" data-i="0" data-action="home.add-apps">' + icon('plus') + '<span>Lägg till appar</span></button>' : '');
   }
 
   function photoModeTransition(compact) {
@@ -1650,7 +1713,7 @@
     plateState = !n || hs.zone === null ? '' : hs.lifted ? 'on-lift' : S.c.focus !== 'type' && rowFocus ? 'on-focus' : S.c.focus !== 'type' && remembered ? 'on-sel' : '';
     renderPhotoPlate(items[anchor] ? items[anchor].id : '', width, compact ? 88 : 134, y, plateState);
     if (compact && !hs.lifted && (hs.zone === 'tiles' || hs.zone === 'act') && items[anchor]) {
-      s = hs.arr.slots[anchor]; label = (s.removed ? 'Restore ' : 'Remove ') + app(s.id).name; aw = actionWidth(label);
+      s = hs.arr.slots[anchor]; label = (s.removed ? 'Återställ ' : 'Ta bort ') + app(s.id).name; aw = actionWidth(label);
       setHTML(phAction, '<span>' + esc(label) + '</span>');
       phAction.className = 'ph-action is-on' + (hs.zone === 'act' ? ' is-focus' : '');
       phAction.style.width = aw + 'px';
@@ -1658,7 +1721,7 @@
       attrs(phAction, 'act', anchor, 'arrange.' + (s.removed ? 'restore.' : 'remove.') + s.id);
     } else { phAction.className = 'ph-action'; phAction.removeAttribute('data-z'); phAction.removeAttribute('data-action'); }
     phEmpty.className = 'ph-empty' + (!compact && !n ? ' is-on' : '');
-    setHTML(phEmpty, !compact && !n ? '<p>No apps on Home</p><button type="button" tabindex="-1" class="btn' + (hs.zone === 'empty' ? ' is-focus' : '') + '" data-z="empty" data-i="0" data-action="home.add-apps">' + icon('plus') + '<span>Add apps</span></button>' : '');
+    setHTML(phEmpty, !compact && !n ? '<p>Inga appar på Hem</p><button type="button" tabindex="-1" class="btn' + (hs.zone === 'empty' ? ' is-focus' : '') + '" data-z="empty" data-i="0" data-action="home.add-apps">' + icon('plus') + '<span>Lägg till appar</span></button>' : '');
   }
 
   /* Sheets: a frame is built once per view/mode; fill() updates its slots. Persistent
@@ -1673,9 +1736,9 @@
     if (t.id === 'settings' || isSettingsDetail(t)) {
       var idle = idlePreview(t), name = S.c.bg === 'photo' ? wall(S.wallShown || S.c.wall).name : VALUE_NAMES[S.c.bg];
       if (idle) name += ' · ' + S.c.brightness + '%';
-      else if (t.id === 'settings' && t.f.id === 'wall') name += ' · ' + (wallIndex(S.c.wall) + 1) + ' of ' + WALLS.length;
+      else if (t.id === 'settings' && t.f.id === 'wall') name += ' · ' + (wallIndex(S.c.wall) + 1) + ' av ' + WALLS.length;
       // The gallery shows the artwork title and position below the picture.
-      setHTML(previewCaption, '<span>' + (idle ? 'Idle preview' : 'Home preview') + '</span>' + (t.id === 'wallpaper' ? '' : '<span>' + esc(name) + '</span>'));
+      setHTML(previewCaption, '<span>' + (idle ? 'Viloförhandsvisning' : 'Förhandsvisning') + '</span>' + (t.id === 'wallpaper' ? '' : '<span>' + esc(name) + '</span>'));
     }
     if (!sheet) { sheetView.innerHTML = ''; sheetKey = ''; return; }
     key = t.id === 'settings' ? t.id : t.id + '|' + (t.mode || '') + '|' + (t.msg || '') + '|' + S.variant + '|' + S.c.bg;
@@ -1700,7 +1763,7 @@
       var radio = !!item.axis || item.checked !== undefined, applied = item.axis ? S.c[item.axis] === item.value : !!item.checked;
       var loading = !!(item.axis && S.pending && S.pending.target[item.axis] === item.value && S.pending.row === item.axis);
       return '<button type="button" tabindex="-1" class="setting-choice' + (cls ? ' ' + cls : '') + (t.f.action === item.action ? ' is-focus' : '') + (item.disabled ? ' is-disabled' : '') + (applied ? ' is-applied' : '') + (loading ? ' is-loading' : '') + '"'
-        + (radio ? ' role="radio" aria-checked="' + !!applied + '"' : '') + ' aria-label="' + esc(item.aria || (item.axis && item.value === 'both' ? 'Icons and text' : item.label)) + '" aria-disabled="' + !!item.disabled + '" aria-busy="' + loading + '"'
+        + (radio ? ' role="radio" aria-checked="' + !!applied + '"' : '') + ' aria-label="' + esc(item.aria || (item.axis && item.value === 'both' ? 'Ikoner och text' : item.label)) + '" aria-disabled="' + !!item.disabled + '" aria-busy="' + loading + '"'
         + ' data-z="detail" data-i="0" data-id="' + item.action + '" data-action="' + item.action + '">' + inner
         + (radio ? '<span class="setting-tick" aria-hidden="true">' + (applied ? icon('check') : '') + '</span>' : '') + '</button>';
     }
@@ -1723,23 +1786,23 @@
         }).join('') + '</div>'
         + (section.reason ? '<p class="setting-reason">' + esc(section.reason) + '</p>' : '') + '</section>';
     }).join(''));
-    if (S.pending) status = '<p>Loading ' + esc(S.pending.row === 'font' ? FONTS[S.pending.target.font].name : 'your choice') + '…</p><p>Back cancels this change.</p>';
+    if (S.pending) status = '<p>Laddar ' + esc(S.pending.row === 'font' ? FONTS[S.pending.target.font].name : 'ditt val') + '…</p><p>Tillbaka avbryter ändringen.</p>';
     else if (error) {
-      status = '<p class="setting-error">' + (error.type === 'save' ? 'Couldn’t save this change.' : error.type === 'font' ? 'Couldn’t load ' + esc(FONTS[error.font].name) + '.' : 'Couldn’t load this appearance.') + ' Your current choice is kept.</p>'
-        + command({ action: 'settings.retry', label: 'Try again' }, '<span>Try again</span>', 'setting-retry');
+      status = '<p class="setting-error">' + (error.type === 'save' ? 'Kunde inte spara ändringen.' : error.type === 'font' ? 'Kunde inte ladda ' + esc(FONTS[error.font].name) + '.' : 'Kunde inte ladda utseendet.') + ' Ditt nuvarande val behålls.</p>'
+        + command({ action: 'settings.retry', label: 'Försök igen' }, '<span>Försök igen</span>', 'setting-retry');
     }
     setHTML(appearanceStatus, status);
-    hint = selected.disabled ? '' : selected.action === 'settings.back' ? 'Return to ' + parentName(t) : selected.action === 'settings.retry' ? 'Retry this change' : selected.axis ? 'Apply selected setting'
-      : selected.checked !== undefined ? 'Use this device type' : selected.action.indexOf('inputs.device.') === 0 ? 'Choose what is connected' : selected.action.indexOf('input.') === 0 ? 'Switch to this input' : selected.action === 'background.wallpaper' ? 'Choose a wallpaper' : selected.action === 'background.rotation' ? 'Choose a rotation interval' : 'Open on the TV';
+    hint = selected.disabled ? '' : selected.action === 'settings.back' ? 'Tillbaka till ' + parentName(t) : selected.action === 'settings.retry' ? 'Försök igen' : selected.axis ? 'Använd vald inställning'
+      : selected.checked !== undefined ? 'Använd denna enhetstyp' : selected.action.indexOf('inputs.device.') === 0 ? 'Välj vad som är anslutet' : selected.action.indexOf('input.') === 0 ? 'Byt till denna källa' : selected.action === 'background.wallpaper' ? 'Välj bakgrundsbild' : selected.action === 'background.rotation' ? 'Välj växlingsintervall' : 'Öppna på TV:n';
     setHTML(appearanceDesc, hint ? '<span class="remote-key">OK</span><span>' + esc(hint) + '</span>' : '');
   }
   function renderWallpaper(t) {
     V.wallpaper.norm(t);
     appearanceEl.className = 'appearance detail-wallpaper';
-    appearanceTitle.textContent = 'Wallpaper';
+    appearanceTitle.textContent = 'Bakgrundsbild';
     appearanceRows.className = 'appearance-rows wallpaper-picker';
     setHTML(appearanceBack, '<button type="button" tabindex="-1" class="setting-choice setting-back' + (t.f.zone === 'back' ? ' is-focus' : '') + '" data-z="wall-back" data-action="wallpaper.back">' + icon('left') + '<span>' + t.parent + '</span></button>');
-    setHTML(appearanceRows, '<div class="wallpaper-edge wallpaper-before" aria-hidden="true">' + icon('up') + '</div><div class="wallpaper-list" role="radiogroup" aria-label="Wallpaper"><div class="wallpaper-rows"></div></div><div class="wallpaper-edge wallpaper-after" aria-hidden="true">' + icon('down') + '</div>');
+    setHTML(appearanceRows, '<div class="wallpaper-edge wallpaper-before" aria-hidden="true">' + icon('up') + '</div><div class="wallpaper-list" role="radiogroup" aria-label="Bakgrundsbild"><div class="wallpaper-rows"></div></div><div class="wallpaper-edge wallpaper-after" aria-hidden="true">' + icon('down') + '</div>');
     var rows = appearanceRows.querySelector('.wallpaper-rows'), shown = wall(S.wallShown) || wall(S.c.wall), candidate = WALLS[t.i], status, note, hint;
     keyed(rows, WALLS.map(function (w) { return { key: w.id, wall: w }; }), function (row, item, i) {
       var visible = i >= t.top && i < t.top + WALL_VISIBLE, w = item.wall, image;
@@ -1761,12 +1824,12 @@
     rows.style.transform = 'translate3d(0,' + (-t.top * WALL_ROW) + 'px,0)';
     appearanceRows.querySelector('.wallpaper-before').className = 'wallpaper-edge wallpaper-before' + (t.top > 0 ? ' is-on' : '');
     appearanceRows.querySelector('.wallpaper-after').className = 'wallpaper-edge wallpaper-after' + (t.top + WALL_VISIBLE < WALLS.length ? ' is-on' : '');
-    note = t.previewDue ? 'Preparing ' + candidate.name + '…' : S.wallPending ? (t.applyPending ? 'Applying ' : 'Loading ') + candidate.name + '…' : shown.id === S.c.wall ? 'Applied' : 'Preview';
-    if (t.failedId) note = S.err ? 'Couldn’t save ' + wall(t.failedId).name + '.' : 'Couldn’t load ' + wall(t.failedId).name + '.';
-    status = '<p class="wallpaper-preview-name"><span>' + esc(shown.name) + '</span><span class="wallpaper-count">' + (wallIndex(shown.id) + 1) + ' of ' + WALLS.length + '</span></p><p class="wallpaper-preview-state' + (t.failedId ? ' setting-error' : '') + '">' + esc(note) + '</p>';
-    if (t.failedId) status += '<button type="button" tabindex="-1" class="setting-choice setting-retry' + (t.f.zone === 'retry' ? ' is-focus' : '') + '" data-z="wall-retry" data-action="wallpaper.retry">Try again</button>';
+    note = t.previewDue ? 'Förbereder ' + candidate.name + '…' : S.wallPending ? (t.applyPending ? 'Använder ' : 'Laddar ') + candidate.name + '…' : shown.id === S.c.wall ? 'Vald' : 'Förhandsvisning';
+    if (t.failedId) note = S.err ? 'Kunde inte spara ' + wall(t.failedId).name + '.' : 'Kunde inte ladda ' + wall(t.failedId).name + '.';
+    status = '<p class="wallpaper-preview-name"><span>' + esc(shown.name) + '</span><span class="wallpaper-count">' + (wallIndex(shown.id) + 1) + ' av ' + WALLS.length + '</span></p><p class="wallpaper-preview-state' + (t.failedId ? ' setting-error' : '') + '">' + esc(note) + '</p>';
+    if (t.failedId) status += '<button type="button" tabindex="-1" class="setting-choice setting-retry' + (t.f.zone === 'retry' ? ' is-focus' : '') + '" data-z="wall-retry" data-action="wallpaper.retry">Försök igen</button>';
     setHTML(appearanceStatus, status);
-    hint = t.f.zone === 'back' ? 'Return to ' + t.parent : t.f.zone === 'retry' ? 'Retry this photo' : 'Apply selected photo';
+    hint = t.f.zone === 'back' ? 'Tillbaka till ' + t.parent : t.f.zone === 'retry' ? 'Försök igen' : 'Använd vald bild';
     if (t.f.zone === 'photo' && candidate.id === S.c.wall && !S.pending && !t.failedId) hint = '';
     setHTML(appearanceDesc, hint ? '<span class="remote-key">OK</span><span>' + hint + '</span>' : '');
   }
@@ -1774,7 +1837,7 @@
      shares its position without changing the control's identity or key behaviour. */
   function renderFocusStatus(t) {
     if (isSettingsDetail(t) || t.id === 'settings') { focusStatus.className = 'focus-status'; return; }
-    var root = isSettingsDetail(top()) ? appearanceEl : sheetEl.hidden ? homeEl : sheetEl, active = root.querySelectorAll('.is-focus[data-action]'), target = null, text = S.err ? 'Not saved. OK tries again.' : '', i, r, sr, scale, x, y, w, action, solid, photoRow = false, photoFree = false;
+    var root = isSettingsDetail(top()) ? appearanceEl : sheetEl.hidden ? homeEl : sheetEl, active = root.querySelectorAll('.is-focus[data-action]'), target = null, text = S.err ? 'Inte sparat. OK försöker igen.' : '', i, r, sr, scale, x, y, w, action, solid, photoRow = false, photoFree = false;
     Array.prototype.forEach.call(stage.querySelectorAll('.has-local-status'), function (el) { el.className = el.className.replace(/\s+has-local-status/g, ''); });
     for (i = 0; i < active.length; i++) if (renderedAction(active[i])) { target = active[i]; break; }
     if (!text && t.id === 'arrange' && (t.f.zone === 'act' || t.f.zone === 'tiles')) {
@@ -1819,14 +1882,14 @@
         + '<div class="row-cue grid-before" data-slot="before" aria-hidden="true">' + icon('up') + '</div><div class="row-cue grid-after" data-slot="after" aria-hidden="true">' + icon('down') + '</div>';
     },
     editor: function () {
-      return '<h2 class="s-title">Apps on Home</h2><p class="s-sub" data-slot="sub"></p><div class="s-head" data-slot="head"></div>'
-        + '<p class="s-label z-home" data-slot="lh"></p><p class="s-label z-other">Not on Home</p>'
-        + '<div class="ed-home" data-slot="home"></div><div class="ed-order-break" data-slot="break">Then scroll</div><div class="ed-other-view" data-slot="ov"><div class="ed-other" data-slot="other"></div></div><div class="ed-origin" data-slot="origin"></div>'
+      return '<h2 class="s-title">Appar på Hem</h2><p class="s-sub" data-slot="sub"></p><div class="s-head" data-slot="head"></div>'
+        + '<p class="s-label z-home" data-slot="lh"></p><p class="s-label z-other">Inte på Hem</p>'
+        + '<div class="ed-home" data-slot="home"></div><div class="ed-order-break" data-slot="break">Skrolla vidare</div><div class="ed-other-view" data-slot="ov"><div class="ed-other" data-slot="other"></div></div><div class="ed-origin" data-slot="origin"></div>'
         + '<div class="row-cue editor-before" data-slot="otherBefore" aria-hidden="true">' + icon('up') + '</div><div class="row-cue editor-after" data-slot="otherAfter" aria-hidden="true">' + icon('down') + '</div>';
     },
     settings: function () {
-      return '<h2 class="s-title">Settings</h2>'
-        + '<nav class="settings-head" aria-label="Settings actions" data-slot="head"></nav>'
+      return '<h2 class="s-title">Inställningar</h2>'
+        + '<nav class="settings-head" aria-label="Inställningsåtgärder" data-slot="head"></nav>'
         + '<div class="settings-overview" data-slot="list"></div>'
         + '<div class="settings-help" data-slot="help" aria-live="polite"></div>';
     },
@@ -1836,14 +1899,14 @@
     }
   };
   function gridTileHtml(id) {
-    var a = app(id), state = onHome(id) ? badge(true) + '<span>On Home</span>' : '';
+    var a = app(id), state = onHome(id) ? badge(true) + '<span>På Hem</span>' : '';
     return '<span class="panel-content">' + appMark(a, 120, 72, 58) + '<span class="label">' + esc(a.name) + '</span></span><span class="state">' + state + '</span>';
   }
   var FILLS = {
     apps: function (t, el) {
       var f = t.f, items = appsItems(), n = items.length, rows = Math.ceil(n / COLS), vis = 3, row = Math.floor(f.i / COLS);
-      setHTML(el.title, 'All apps');
-      setHTML(el.sub, esc(catalog.loading ? 'Loading installed apps…' : catalog.error || (!n ? 'No installed apps found.' : '')));
+      setHTML(el.title, 'Alla appar');
+      setHTML(el.sub, esc(catalog.loading ? 'Läser installerade appar…' : catalog.error || (!n ? 'Inga installerade appar hittades.' : '')));
       setHTML(el.head, headButtons(appsHead(), f.zone === 'head' ? 0 : -1, 'apps'));
       el.head.className = 's-head' + (f.zone === 'head' ? ' is-awake' : '');
       if (f.zone === 'grid') { if (row < t.top) t.top = row; if (row > t.top + vis - 1) t.top = row - vis + 1; }
@@ -1864,11 +1927,11 @@
     editor: function (t, el) {
       var f = t.f, H = t.lifted ? t.lifted.order : S.c.home, layout = otherLayout(), list = otherList(), full = S.c.home.length >= CAP;
       var entries = layout.entries, ys = layout.ys, y = layout.height, yf, minTop, maxTop = 0, rowEnd, before = false, afterRows = false;
-      var hint = catalog.error ? catalog.error : catalog.loading ? 'Loading installed apps…' : f.zone === 'head' && f.h === 0 ? undoCaption() : f.zone === 'home' && f.part === 'remove' ? (H.length <= 1 ? LAST : app(H[f.i]).name + (isInput(app(H[f.i])) ? ' stays in Inputs.' : ' stays installed.')) : '';
-      setHTML(el.sub, editStatus(hint, t.lifted ? 'Moving ' + app(t.lifted.id).name + '. OK places it, Back puts it back.' : ''));
-      setHTML(el.head, headButtons([['undo', 'Undo', S.undo.length ? '' : 'is-idle', 'undo'], ['done', 'Done', '', 'check']], f.zone === 'head' ? f.h : -1, 'editor'));
+      var hint = catalog.error ? catalog.error : catalog.loading ? 'Läser installerade appar…' : f.zone === 'head' && f.h === 0 ? undoCaption() : f.zone === 'home' && f.part === 'remove' ? (H.length <= 1 ? LAST : app(H[f.i]).name + (isInput(app(H[f.i])) ? ' finns kvar under Källor.' : ' förblir installerad.')) : '';
+      setHTML(el.sub, editStatus(hint, t.lifted ? 'Flyttar ' + app(t.lifted.id).name + '. OK placerar, Tillbaka ångrar.' : ''));
+      setHTML(el.head, headButtons([['undo', 'Ångra', S.undo.length ? '' : 'is-idle', 'undo'], ['done', 'Klar', '', 'check']], f.zone === 'head' ? f.h : -1, 'editor'));
       el.head.className = 's-head' + (f.zone === 'head' ? ' is-awake' : '');
-      setHTML(el.lh, 'On Home <span class="s-count">' + S.c.home.length + ' of ' + CAP + '</span>');
+      setHTML(el.lh, 'På Hem <span class="s-count">' + S.c.home.length + ' av ' + CAP + '</span>');
       el['break'].className = 'ed-order-break' + (H.length > editorCut() ? ' is-on' : '');
       el['break'].style.top = (264 + editorCut() * ED_ROW) + 'px';
 
@@ -1880,7 +1943,7 @@
         row.querySelector('.er-num').textContent = String(i + 1);
         row.firstChild.className = 'er-name' + (here && (f.part === 'name' || lifted) ? ' is-focus' : '');
         row.lastChild.className = 'er-rm' + (here && f.part === 'remove' && !lifted ? ' is-focus' : '') + (H.length <= 1 ? ' is-limit' : '');
-        row.lastChild.firstChild.textContent = H.length <= 1 ? LAST : 'Remove from Home';
+        row.lastChild.firstChild.textContent = H.length <= 1 ? LAST : 'Ta bort från Hem';
         attrs(row.firstChild, 'name', i, 'editor.move.' + it.id);
         attrs(row.lastChild, 'remove', i, 'editor.remove.' + it.id);
       });
@@ -1906,7 +1969,7 @@
         if (it.sep) { setContent(row, 'sep|' + it.sep, function () { return esc(it.sep); }); row.className = 'eo-sep'; return; }
         j = list.indexOf(it.id); focus = f.zone === 'other' && j === f.j; a = app(it.id);
         setContent(row, it.id, function () { return '<span class="panel-content">' + smallMark(a) + '<span class="eo-text">' + esc(a.name) + '</span><span class="eo-verb"></span></span>'; });
-        setHTML(row.querySelector('.eo-verb'), focus ? '<span class="verb' + (full ? ' is-off' : '') + '">' + (full ? 'Home is full' : 'Add to Home') + '</span>' : '');
+        setHTML(row.querySelector('.eo-verb'), focus ? '<span class="verb' + (full ? ' is-off' : '') + '">' + (full ? 'Hem är fullt' : 'Lägg till på Hem') + '</span>' : '');
         row.className = 'eo' + (focus ? ' is-focus' : '');
         row.setAttribute('role', 'button');
         attrs(row, 'other', j, 'editor.add.' + it.id);
@@ -1921,7 +1984,7 @@
       var selected = SETTINGS_ROWS[settingsIndex(SETTINGS_ROWS, t.f.id)], error = S.lookError, help, hint, note;
       function step(row, n) {
         return '<button type="button" tabindex="-1" class="setting-step" data-z="step" data-i="' + n + '" data-id="' + row.key
-          + '" aria-label="' + (n < 0 ? 'Previous ' : 'Next ') + esc(LOOK_NAMES[row.axis]) + '">' + icon(n < 0 ? 'left' : 'right') + '</button>';
+          + '" aria-label="' + (n < 0 ? 'Föregående ' : 'Nästa ') + esc(LOOK_NAMES[row.axis]) + '">' + icon(n < 0 ? 'left' : 'right') + '</button>';
       }
       setHTML(el.head, SETTINGS_HEAD.map(function (item) {
         return '<button type="button" tabindex="-1" class="settings-command' + (t.f.id === item.key ? ' is-focus' : '')
@@ -1930,9 +1993,9 @@
       keyed(el.list, SETTINGS_ROWS, function (node, row) {
         var current = settingValue(row), enabled = settingEnabled(row.axis), label = LOOK_NAMES[row.axis], value;
         if (row.axis === 'wall') value = wall(current).name;
-        else if (row.axis === 'mode' && current === 'open') value = 'On open';
-        else if (row.axis === 'title') value = current === 'above' ? 'Above icon' : 'Below icon';
-        else if (row.axis === 'idle' && current === '20') value = '20 seconds';
+        else if (row.axis === 'mode' && current === 'open') value = 'Vid öppning';
+        else if (row.axis === 'title') value = current === 'above' ? 'Över ikon' : 'Under ikon';
+        else if (row.axis === 'idle' && current === '20') value = '20 sekunder';
         else value = choice(row.axis, current).label;
         node.className = 'settings-line' + (row.axis === 'bg' ? ' starts-artwork' : '') + (row === selected ? ' is-current' : '') + (enabled ? '' : ' is-disabled');
         setHTML(node, '<button type="button" tabindex="-1" class="settings-group" data-z="row" data-id="' + row.key + '" data-action="settings.group.' + row.key
@@ -1942,11 +2005,11 @@
         node.firstChild.disabled = !enabled;
         node.firstChild.setAttribute('aria-disabled', String(!enabled));
       });
-      if (error) help = '<span class="setting-error">' + (error.type === 'save' ? 'Couldn’t save.' : 'Couldn’t load this choice.') + '</span><span class="remote-key">OK</span>Try again';
-      else if (S.pending) help = 'Loading… &nbsp; Back cancels this change.';
+      if (error) help = '<span class="setting-error">' + (error.type === 'save' ? 'Kunde inte spara.' : 'Kunde inte ladda valet.') + '</span><span class="remote-key">OK</span>Försök igen';
+      else if (S.pending) help = 'Laddar… &nbsp; Tillbaka avbryter ändringen.';
       else {
-        hint = !selected ? (t.f.id === 'done' ? 'Return to Home' : 'Open') : selected.axis === 'wall' ? 'Browse artwork' : 'See options';
-        help = '<span class="remote-key directions">' + icon('left') + icon('right') + '</span>' + (selected ? 'Adjust' : 'Move')
+        hint = !selected ? (t.f.id === 'done' ? 'Tillbaka till Hem' : 'Öppna') : selected.axis === 'wall' ? 'Bläddra bilder' : 'Visa alternativ';
+        help = '<span class="remote-key directions">' + icon('left') + icon('right') + '</span>' + (selected ? 'Justera' : 'Flytta')
           + '<span class="remote-key">OK</span>' + hint;
         note = selected && settingNote(selected.axis);
         if (note) help += '<span class="setting-note">' + esc(note) + '</span>';
@@ -2036,6 +2099,7 @@
         });
       }
       S.lookError = null; S.previewBundle = null;
+      syncPulse();
       render(); syncRotation();
       if (reflow) window.requestAnimationFrame(function () { window.requestAnimationFrame(function () {
         if (frame !== reflowToken) return;
@@ -2142,8 +2206,13 @@
     activeSince = Date.now();
     rotationTimer = setTimeout(function () {
       pauseRotation(); activeMs = 0;
-      if (rotationActive()) setLook({ wall: WALLS[(wallIndex(S.c.wall) + 1) % WALLS.length].id }, { row: 'bg' });
+      if (rotationActive()) setLook({ wall: nextWallId(S.c.wall) }, { row: 'bg' });
     }, Math.max(10, mode().min * QA.minuteMs - activeMs));
+  }
+  function syncPulse() {
+    if (!window.CleanFramePulse) return;
+    if (S.c.pulse === 'on' && !document.hidden) window.CleanFramePulse.resume();
+    else window.CleanFramePulse.pause();
   }
   function updateClock() {
     clearTimeout(clockTimer);
@@ -2232,12 +2301,23 @@
   document.addEventListener('keyup', function (ev) { delete heldKeys[ev.keyCode]; });
   window.addEventListener('blur', function () { heldKeys = {}; });
   window.addEventListener('focus', function () { wakeHome(); FrameDevice.cancelSource(); release(); refreshInputsOnReturn(); focusStage(); after(); updateClock(); });
+  var hiddenAt = 0;
   document.addEventListener('visibilitychange', function () {
     heldKeys = {};
-    if (document.hidden) { wakeHome(); FrameDevice.cancelSource(); pauseRotation(); clearTimeout(clockTimer); }
-    else {
+    if (document.hidden) {
+      hiddenAt = Date.now();
+      wakeHome(); FrameDevice.cancelSource(); pauseRotation(); clearTimeout(clockTimer);
+      syncPulse();
+    } else {
+      var awayMs = hiddenAt ? Date.now() - hiddenAt : 0;
+      hiddenAt = 0;
       release();
-      if (S.c.bg === 'photo' && !S.pending && !S.previewBundle && (!committedBundle || S.bundleKey !== bundleKey(S.c))) setLook({}, { transient: true, startup: true });
+      syncPulse();
+      if (awayMs >= 3000 && top().id === 'home' && S.c.bg === 'photo' && S.c.mode === 'open' && !S.pending && !S.previewBundle) {
+        setLook({ wall: nextWallId(S.c.wall) }, { row: 'bg' });
+      } else if (S.c.bg === 'photo' && !S.pending && !S.previewBundle && (!committedBundle || S.bundleKey !== bundleKey(S.c))) {
+        setLook({}, { transient: true, startup: true });
+      }
       refreshInputsOnReturn(); after(); updateClock(); focusStage();
     }
   });
@@ -2277,6 +2357,11 @@
   /* ---------- Start ---------- */
   cueL.innerHTML = icon('left'); cueR.innerHTML = icon('right');
   initialise();
+  if (window.CleanFramePulse) {
+    window.CleanFramePulse.start(function () {
+      if (top().id === 'home' || top().id === 'settings' || isSettingsDetail(top())) renderCaption(top(), homeState(top()));
+    }, S.c.pulse === 'on' && !document.hidden);
+  }
   setLook({}, { transient: true, startup: true });
   norm(); render(); fit(); focusStage(); updateClock(); syncRotation();
 })();

@@ -27,7 +27,12 @@ export async function openPreview({ publicFonts = false } = {}) {
         if (match) { clearTimeout(timeout); resolve(match[0]); }
       });
     });
-    browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true, headless: true });
+    browser = await chromium.launch({
+      channel: 'chrome',
+      chromiumSandbox: true,
+      headless: true,
+      args: ['--use-mock-keychain']
+    });
     return { browser, baseURL, close: async () => {
       try { await browser.close(); }
       finally { server.kill(); await once(server, 'exit'); }

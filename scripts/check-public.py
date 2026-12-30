@@ -125,6 +125,10 @@ for name in ['app/assets/fonts/geist/OFL.txt', 'app/assets/fonts/newsreader/OFL.
     if not (ROOT / name).is_file():
         findings.append('Missing public font licence: ' + name)
 
+ha_stub = ROOT / 'app/assets/ha-config.js'
+if ha_stub.is_file() and 'window.CleanFrameHAConfig = null;' not in ha_stub.read_text():
+    findings.append('Tracked app/assets/ha-config.js must stay null in public source')
+
 if findings:
     raise SystemExit('\n'.join(sorted(set(findings))[:20]) + '\nTotal findings: ' + str(len(set(findings))))
 print('Public-source checks passed for ' + str(len(candidates)) + ' candidate files and reachable Git paths.')

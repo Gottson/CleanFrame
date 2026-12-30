@@ -1,0 +1,4 @@
+{
+  "jsonUrl": "http://homeassistant.local/api/hus-puls.json",
+  "intervalMs": 60000
+}

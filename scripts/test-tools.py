@@ -382,7 +382,7 @@ with zipfile.ZipFile(target, 'a') as archive:
             self.assertFalse(marker.exists(), 'Artifact rejection must precede even a fake SDB call')
 
     def test_shared_policy_covers_reported_names(self):
-        for name in ['config.local.json', 'signing.local.json', 'author.pfx', 'author.pkcs12',
+        for name in ['config.local.json', 'signing.local.json', 'ha.json', 'author.pfx', 'author.pkcs12',
                      'author.jks', 'author.keystore', 'profiles.xml', '.local/signing.json',
                      'app/.BUILDRESULT/copy.txt', r'app\.buildResult\copy.txt']:
             with self.subTest(name=name):
@@ -390,6 +390,95 @@ with zipfile.ZipFile(target, 'a') as archive:
         self.assertFalse(private_path('signing.example.json'))
         self.assertTrue(secret_content(b'-----BEGIN ' + b'PRIVATE KEY-----'))
         self.assertTrue(secret_content(b'<pro' + b'files><profile' + b'item pass' + b'word="synthetic"/></profiles>'))
+        synthetic_jwt = b'eyJ' + b'hbGciOiJIUzI1NiJ9.' + b'eyJzdWIiOiJzeW50aGV0aWMifQ.' + b'c3ludGhldGljLXNpZ25hdHVyZQ'
+        self.assertTrue(secret_content(synthetic_jwt))
+
+    def test_widget_never_embeds_ha_token(self):
+        output = self.root / 'private.wgt'
+        synthetic_token = 'eyJ' + 'hbGciOiJIUzI1NiJ9.' + 'eyJzdWIiOiJzeW50aGV0aWMifQ.' + 'c3ludGhldGljLXNpZ25hdHVyZQ'
+        (self.root / '.local/ha.json').write_text(json.dumps({
+            'url': 'http://192.168.1.10:8123',
+            'token': synthetic_token,
+            'jsonUrl': 'http://192.168.1.10/local/hus-puls.json',
+            'intervalMs': 60000
+        }))
+        write_widget_archive(output, root=self.root, include_private=True)
+        with zipfile.ZipFile(output) as archive:
+            cfg = archive.read('assets/ha-config.js').decode()
+            self.assertIn('http://192.168.1.10/local/hus-puls.json', cfg)
+            self.assertNotIn('eyJhbGci', cfg)
+            self.assertNotIn('token', cfg)
+
+    def test_local_wallpapers_overlay_in_private_widget_only(self):
+        wp_base = self.root / 'app/assets/wallpapers'
+        wp_base.mkdir(parents=True, exist_ok=True)
+        (wp_base / 'catalog.js').write_text(
+            'window.CleanFrameWallpapers = [{"id":"forest","name":"Forest mist"}];\n'
+        )
+        local_wp = self.root / '.local/wallpapers/wallpapers'
+        local_mat = self.root / '.local/wallpapers/materials'
+        local_wp.mkdir(parents=True, exist_ok=True)
+        local_mat.mkdir(parents=True, exist_ok=True)
+        for suffix in ['.jpg', '-thumb.jpg', '-panel.jpg']:
+            (local_wp / ('local-01-demo' + suffix)).write_bytes(b'jpg')
+        for suffix in ['-study-soft.jpg', '-field-blur.jpg', '-field-frost.jpg', '-field-clear.jpg']:
+            (local_mat / ('local-01-demo' + suffix)).write_bytes(b'jpg')
+        (self.root / '.local/wallpapers/catalog.json').write_text(json.dumps({
+            'onlyLocal': False,
+            'wallpapers': [{'id': 'local-01-demo', 'name': '29 sep 2024', 'src': 'assets/wallpapers/local-01-demo.jpg',
+                            'thumb': 'assets/wallpapers/local-01-demo-thumb.jpg', 'local': True}]
+        }))
+        private_wgt = self.root / 'with-photos.wgt'
+        public_wgt = self.root / 'public-only.wgt'
+        write_widget_archive(private_wgt, root=self.root, include_private=True)
+        write_widget_archive(public_wgt, root=self.root, include_private=False)
+        with zipfile.ZipFile(private_wgt) as archive:
+            names = set(archive.namelist())
+            self.assertIn('assets/wallpapers/local-01-demo.jpg', names)
+            self.assertIn('assets/materials/local-01-demo-field-frost.jpg', names)
+            cat = archive.read('assets/wallpapers/catalog.js').decode()
+            self.assertLess(cat.index('local-01-demo'), cat.index('forest'))
+        with zipfile.ZipFile(public_wgt) as archive:
+            names = set(archive.namelist())
+            self.assertNotIn('assets/wallpapers/local-01-demo.jpg', names)
+            cat = archive.read('assets/wallpapers/catalog.js').decode()
+            self.assertNotIn('local-01-demo', cat)
+
+    def test_only_local_wallpapers_excludes_stock_jpegs_from_widget(self):
+        wp_base = self.root / 'app/assets/wallpapers'
+        mat_base = self.root / 'app/assets/materials'
+        wp_base.mkdir(parents=True, exist_ok=True)
+        mat_base.mkdir(parents=True, exist_ok=True)
+        (wp_base / 'catalog.js').write_text('window.CleanFrameWallpapers = [{"id":"forest","name":"Forest"}];\n')
+        (wp_base / 'forest.jpg').write_bytes(b'stock')
+        (mat_base / 'forest-field-frost.jpg').write_bytes(b'stock-mat')
+        local_wp = self.root / '.local/wallpapers/wallpapers'
+        local_mat = self.root / '.local/wallpapers/materials'
+        local_wp.mkdir(parents=True, exist_ok=True)
+        local_mat.mkdir(parents=True, exist_ok=True)
+        for suffix in ['.jpg', '-thumb.jpg', '-panel.jpg']:
+            (local_wp / ('local-01-demo' + suffix)).write_bytes(b'local')
+        for suffix in ['-study-soft.jpg', '-field-blur.jpg', '-field-frost.jpg', '-field-clear.jpg']:
+            (local_mat / ('local-01-demo' + suffix)).write_bytes(b'local-mat')
+        (self.root / '.local/wallpapers/catalog.json').write_text(json.dumps({
+            'onlyLocal': True,
+            'wallpapers': [{'id': 'local-01-demo', 'name': 'Demo', 'src': 'assets/wallpapers/local-01-demo.jpg',
+                            'thumb': 'assets/wallpapers/local-01-demo-thumb.jpg', 'local': True}]
+        }))
+        wgt = self.root / 'only-local.wgt'
+        write_widget_archive(wgt, root=self.root, include_private=True)
+        with zipfile.ZipFile(wgt) as archive:
+            names = set(archive.namelist())
+            self.assertIn('assets/wallpapers/local-01-demo.jpg', names)
+            self.assertNotIn('assets/wallpapers/forest.jpg', names)
+            self.assertNotIn('assets/materials/forest-field-frost.jpg', names)
+
+    def test_invalid_ha_json_url_is_rejected(self):
+        output = self.root / 'bad-ha.wgt'
+        for bad_url in ['file:///etc/passwd', 'javascript:alert(1)', 'not-a-url']:
+            (self.root / '.local/ha.json').write_text(json.dumps({'jsonUrl': bad_url}))
+            with self.subTest(url=bad_url), self.assertRaisesRegex(ValueError, 'http:// or https://'):
+                write_widget_archive(output, root=self.root, include_private=True)
 
 
 if __name__ == '__main__':
